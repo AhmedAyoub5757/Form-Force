@@ -78,3 +78,37 @@ export const BoltIcon = ({ className = '' }) => (
   </svg>
 )
 
+export const CameraIcon = ({ className = "" }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className}>
+    <rect x="3" y="7" width="18" height="13" rx="2.5" stroke="currentColor" strokeWidth="1.4" />
+    <circle cx="12" cy="13.5" r="3.3" stroke="currentColor" strokeWidth="1.4" />
+    <path d="M8 7l1.5-2.5h5L16 7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+export const PlayIcon = ({ className = "" }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className}>
+    <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.4" />
+    <path d="M10 8.5l6 3.5-6 3.5v-7z" fill="currentColor" />
+  </svg>
+)
+
+export const MailIcon = ({ className = "" }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className}>
+    <rect x="3" y="5.5" width="18" height="13" rx="2" stroke="currentColor" strokeWidth="1.4" />
+    <path d="M3.5 6.5l8.5 7 8.5-7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+export const TrophyIcon = ({ className = "" }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className}>
+    <path
+      d="M7 4h10v3a5 5 0 01-5 5 5 5 0 01-5-5V4z"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      strokeLinejoin="round"
+    />
+    <path d="M12 12v4M9 20h6M9.5 20c0-2 1-2.5 2.5-2.5s2.5.5 2.5 2.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M7 5H4.5a1 1 0 00-1 1.2c.3 1.6 1.4 3.3 3.5 3.6M17 5h2.5a1 1 0 011 1.2c-.3 1.6-1.4 3.3-3.5 3.6" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
