@@ -10,6 +10,24 @@ export const HourglassIcon = ({ className = "" }) => (
   </svg>
 )
 
+export const BrandMark = ({ className = "" }) => (
+  <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M15 8h34v3.5c0 8.6-5.3 14.6-17 20.5 11.7 5.9 17 11.9 17 20.5V56H15v-3.5c0-8.6 5.3-14.6 17-20.5C20.3 26.1 15 20.1 15 11.5V8Z"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M24 18h16M25 46h14M27 32h10"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    />
+    <circle cx="32" cy="32" r="2" fill="currentColor" />
+  </svg>
+)
+
 export const DoubleArrowUp = ({ className = "" }) => (
   <svg viewBox="0 0 24 24" fill="none" className={className}>
     <path d="M6 14l6-6 6 6M6 20l6-6 6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

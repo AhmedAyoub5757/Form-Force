@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import AOS from 'aos'
 import { gsap } from '../../lib/gsap'
-import fullStrengthImage from '../../assets/images/full-strength.jpg'
+import fullPowerImage from '../../assets/images/full-strength.jpg'
 import deepMobilityImage from '../../assets/images/deep-mobility.jpg'
 import activeRecoveryImage from '../../assets/images/active-recovery.jpg'
 import peakPerformanceImage from '../../assets/images/peak-performance.jpg'
@@ -11,7 +11,6 @@ import {
   StretchIcon,
   PulseIcon,
   BoltIcon,
-  ChevronDown,
 } from '../ui/Icons'
 
 const EASE = [0.16, 1, 0.3, 1]
@@ -19,13 +18,13 @@ const AUTO_CYCLE_MS = 4500
 
 const PILLARS = [
   {
-    id: 'strength',
+    id: 'power',
     num: '01',
-    label: 'FULL STRENGTH',
+    label: 'FULL POWER',
     code: 'FORCE / BARBELL',
     accent: '#aa061b',
     Icon: BarbellIcon,
-    image: fullStrengthImage,
+    image: fullPowerImage,
     imageAlt: 'Woman performing a controlled barbell lift in a dark studio',
     statement: 'Unapologetic iron. Controlled power under load.',
     detail: 'Compound lifts, tempo control, and progressive overload built for real athletic poise.',
@@ -68,14 +67,12 @@ const PILLARS = [
   },
 ]
 
-export default function FreedomToMove({ onNextSection }) {
+export default function FreedomToMove() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
 
   const sectionRef = useRef(null)
-  const tensionFillRef = useRef(null)
   const driftWordRef = useRef(null)
-  const chevronRef = useRef(null)
 
   const currentPillar = PILLARS[activeIndex]
 
@@ -95,23 +92,6 @@ export default function FreedomToMove({ onNextSection }) {
     AOS.refresh()
 
     const ctx = gsap.context(() => {
-      if (tensionFillRef.current) {
-        gsap.fromTo(
-          tensionFillRef.current,
-          { scaleY: 0.08 },
-          {
-            scaleY: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 75%',
-              end: 'bottom 35%',
-              scrub: 0.6,
-            },
-          }
-        )
-      }
-
       if (driftWordRef.current) {
         gsap.fromTo(
           driftWordRef.current,
@@ -129,15 +109,6 @@ export default function FreedomToMove({ onNextSection }) {
         )
       }
 
-      if (chevronRef.current) {
-        gsap.to(chevronRef.current, {
-          y: 6,
-          duration: 1.3,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        })
-      }
     }, sectionRef)
 
     return () => ctx.revert()
@@ -151,7 +122,8 @@ export default function FreedomToMove({ onNextSection }) {
     <section
       ref={sectionRef}
       id="philosophy"
-      className="relative w-full min-h-screen bg-[#1c1c1c] text-[#b3b3b3] px-6 md:px-14 py-24 md:py-32 overflow-hidden flex flex-col justify-between"
+      data-aos="fade-up"
+      className="section-rhythm relative w-full min-h-screen bg-[#1c1c1c] text-[#b3b3b3] px-6 md:px-14 overflow-hidden flex flex-col justify-between"
     >
       {/* Oversized ghost editorial typography drifting in depth */}
       <div
@@ -165,10 +137,7 @@ export default function FreedomToMove({ onNextSection }) {
       {/* Top editorial bar */}
       <div className="relative z-10 max-w-7xl w-full mx-auto flex items-center justify-between border-b border-[#b3b3b3]/15 pb-4">
         <span className="font-body text-[11px] tracking-[0.3em] text-[#b3b3b3]/60 uppercase">
-          03 — Philosophy
-        </span>
-        <span className="font-body text-[11px] tracking-[0.25em] text-[#b3b3b3]/40 uppercase">
-          Women’s Training Architecture
+          Philosophy
         </span>
       </div>
 
@@ -287,20 +256,11 @@ export default function FreedomToMove({ onNextSection }) {
 
         {/* Right 5 cols: GSAP Tension Rail + Clean Editorial Photography Spotlight */}
         <div
-          className="lg:col-span-5 flex items-stretch gap-5 sm:gap-6"
+          className="lg:col-span-5 flex items-stretch"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          {/* GSAP ScrollTrigger vertical tension rail */}
-          <div className="w-[2px] bg-[#b3b3b3]/15 relative shrink-0 self-stretch min-h-[360px]">
-            <div
-              ref={tensionFillRef}
-              className="w-full h-full origin-top"
-              style={{ backgroundColor: currentPillar.accent }}
-            />
-          </div>
-
-          <div className="flex-1 flex flex-col">
+          <div className="flex w-full flex-col">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentPillar.id}
@@ -312,14 +272,14 @@ export default function FreedomToMove({ onNextSection }) {
               >
                 {/* Clean editorial photo container (no top overlay or icon) */}
                 <div
-                  className="relative w-full aspect-[4/5] max-h-[460px] bg-[#141414] border border-[#b3b3b3]/15 overflow-hidden"
+                  className="radius-editorial relative w-full aspect-[4/5] max-h-[460px] bg-[#141414] border border-[#b3b3b3]/15 overflow-hidden"
                   
                 >
                   <motion.img
                     src={currentPillar.image}
                     alt={currentPillar.imageAlt}
-                    initial={{ scale: 1.06, opacity: 0.7 }}
-                    animate={{ scale: 1, opacity: 1 }}
+                    initial={{ scale: 1.06, opacity: 0.7, clipPath: 'inset(0 100% 0 0)' }}
+                    animate={{ scale: 1, opacity: 1, clipPath: 'inset(0 0% 0 0)' }}
                     transition={{ duration: 0.9, ease: EASE }}
                     className="w-full h-full object-cover object-center contrast-125"
                   />
@@ -334,14 +294,20 @@ export default function FreedomToMove({ onNextSection }) {
                   />
 
                   {/* Bottom editorial caption anchored inside lower frame */}
-                  <div className="absolute bottom-5 left-5 right-5">
+                  <motion.div
+                    initial={{ opacity: 0, y: 22 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.65, delay: 0.98, ease: EASE }}
+                    className="absolute bottom-5 left-5 right-5"
+                  >
                     <p className="font-display uppercase text-lg sm:text-xl text-[#f4f4f2] tracking-wide leading-tight mb-1.5">
                       {currentPillar.statement}
                     </p>
                     <p className="font-body text-[12px] text-[#b3b3b3]/75 leading-relaxed">
                       {currentPillar.detail}
                     </p>
-                  </div>
+                  </motion.div>
                 </div>
               </motion.div>
             </AnimatePresence>
@@ -349,25 +315,6 @@ export default function FreedomToMove({ onNextSection }) {
         </div>
       </div>
 
-      {/* Editorial scroll cue */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto flex justify-center">
-        <button
-          type="button"
-          onClick={onNextSection}
-          aria-label="Scroll to next section"
-          className="group flex flex-col items-center gap-2 cursor-pointer focus:outline-none"
-        >
-          <span className="font-body text-[10px] tracking-[0.28em] text-[#b3b3b3]/50 uppercase group-hover:text-[#f4f4f2] transition-colors">
-            Scroll
-          </span>
-          <span
-            ref={chevronRef}
-            className="text-[#b3b3b3]/70 group-hover:text-[#aa061b] transition-colors"
-          >
-            <ChevronDown className="w-4 h-4" />
-          </span>
-        </button>
-      </div>
     </section>
   )
 }

@@ -1,14 +1,56 @@
-import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { gsap, ScrollTrigger } from '../../lib/gsap'
-import { HourglassIcon, CameraIcon, PlayIcon, MailIcon } from '../ui/Icons'
+import { Link } from 'react-router-dom'
+import { CameraIcon, PlayIcon, MailIcon } from '../ui/Icons'
+import brandLogo from '../../assets/images/form-and-force-logo.svg'
 
 const EASE = [0.16, 1, 0.3, 1]
+const WORDMARK = Array.from('FORM & FORCE')
+
+const wordmarkVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.045, delayChildren: 0.08 },
+  },
+}
+
+const letterVariants = {
+  hidden: { opacity: 0, y: '110%', rotateX: -45 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    rotateX: 0,
+    transition: { duration: 0.65, ease: EASE },
+  },
+}
 
 const NAV_COLUMNS = [
-  { heading: 'Explore', links: ['Programs', 'Coaches', 'Studio', 'Pricing'] },
-  { heading: 'Company', links: ['About', 'Careers', 'Press', 'Contact'] },
-  { heading: 'Support', links: ['FAQ', 'Membership', 'Returns', 'Help Center'] },
+  {
+    heading: 'Explore',
+    links: [
+      { label: 'Programs', href: '#explore' },
+      { label: 'Coaches', href: '/coming-soon' },
+      { label: 'Studio', href: '#philosophy' },
+      { label: 'Pricing', href: '#membership' },
+    ],
+  },
+  {
+    heading: 'Company',
+    links: [
+      { label: 'About', href: '#philosophy' },
+      { label: 'Careers', href: '/coming-soon' },
+      { label: 'Press', href: '/coming-soon' },
+      { label: 'Contact', href: '/coming-soon' },
+    ],
+  },
+  {
+    heading: 'Support',
+    links: [
+      { label: 'FAQ', href: '/coming-soon' },
+      { label: 'Membership', href: '#membership' },
+      { label: 'Returns', href: '/coming-soon' },
+      { label: 'Help Center', href: '/coming-soon' },
+    ],
+  },
 ]
 
 const SOCIALS = [
@@ -18,27 +60,8 @@ const SOCIALS = [
 ]
 
 export default function Footer() {
-  const wordmarkRef = useRef(null)
-  const sectionRef = useRef(null)
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.set(wordmarkRef.current, { clipPath: 'inset(0 100% 0 0)' })
-      gsap.to(wordmarkRef.current, {
-        clipPath: 'inset(0 0% 0 0)',
-        duration: 1.4,
-        ease: 'power3.inOut',
-        scrollTrigger: {
-          trigger: wordmarkRef.current,
-          start: 'top 85%',
-        },
-      })
-    }, sectionRef)
-    return () => ctx.revert()
-  }, [])
-
   return (
-    <footer ref={sectionRef} className="relative w-full bg-ink border-t border-ash/10 pt-16 md:pt-20 pb-8 px-6 md:px-14 overflow-hidden">
+    <footer id="footer" data-aos="fade-up" className="section-rhythm relative w-full bg-ink border-t border-ash/10 px-6 md:px-14 overflow-hidden">
       {/* Top split header row */}
       <div className="flex items-start justify-between mb-20 md:mb-28">
         <motion.h3
@@ -52,13 +75,13 @@ export default function Footer() {
         </motion.h3>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 1, clipPath: 'inset(0 100% 0 0)' }}
+          whileInView={{ opacity: 1, clipPath: 'inset(0 0% 0 0)' }}
           viewport={{ once: true, amount: 0.6 }}
-          transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
-          className="w-12 h-12 md:w-14 md:h-14 rounded-full border border-ash/20 flex items-center justify-center shrink-0"
+          transition={{ duration: 1, ease: EASE, delay: 0.15 }}
+          className="flex h-14 w-14 shrink-0 items-center justify-center md:h-20 md:w-20"
         >
-          <HourglassIcon className="w-5 h-5 md:w-6 md:h-6 text-ash" />
+          <img src={brandLogo} alt="Form & Force logo" className="h-full w-full object-contain" />
         </motion.div>
 
         <motion.h3
@@ -84,9 +107,9 @@ export default function Footer() {
           <p className="font-body text-[14px] text-ash/60 leading-relaxed max-w-xs mb-6">
             A members-only floor for women who train with intent. Limited cohorts, no crowds, no compromise.
           </p>
-          <button className="font-body text-[12px] tracking-[0.15em] uppercase text-ink bg-ash rounded-full px-7 py-3 hover:bg-signal hover:text-ash transition-colors duration-500">
+          <Link to="/coming-soon" className="inline-block border-b border-ash/40 pb-2 font-body text-[12px] uppercase tracking-[0.15em] text-ash transition-colors hover:border-signal hover:text-signal">
             Join The Floor
-          </button>
+          </Link>
         </motion.div>
 
         {/* Right: four-column nav */}
@@ -104,13 +127,16 @@ export default function Footer() {
               </p>
               <ul className="flex flex-col gap-2.5">
                 {col.links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
-                      className="font-body text-[13px] text-ash/70 hover:text-signal transition-colors duration-300"
-                    >
-                      {link}
-                    </a>
+                  <li key={link.label}>
+                    {link.href.startsWith('#') ? (
+                      <a href={link.href} className="font-body text-[13px] text-ash/70 hover:text-signal transition-colors duration-300">
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link to={link.href} className="font-body text-[13px] text-ash/70 hover:text-signal transition-colors duration-300">
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -129,14 +155,14 @@ export default function Footer() {
             </p>
             <div className="flex gap-2.5">
               {SOCIALS.map(({ Icon, label }) => (
-                <a
+                <Link
                   key={label}
-                  href="#"
+                  to="/coming-soon"
                   aria-label={label}
                   className="w-9 h-9 rounded-full border border-ash/20 flex items-center justify-center text-ash/60 hover:border-signal hover:text-signal hover:scale-110 transition-all duration-300"
                 >
                   <Icon className="w-4 h-4" />
-                </a>
+                </Link>
               ))}
             </div>
           </motion.div>
@@ -145,27 +171,37 @@ export default function Footer() {
 
       {/* Oversized wordmark */}
       <div className="w-full overflow-hidden mb-6 md:mb-8">
-        <h2
-          ref={wordmarkRef}
-          className="font-display text-ash uppercase leading-none text-center whitespace-nowrap"
+        <motion.h2
+          aria-label="Form & Force"
+          variants={wordmarkVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.35 }}
+          className="flex justify-center font-display text-ash uppercase leading-none whitespace-nowrap"
           style={{ fontSize: 'clamp(3.5rem, 14vw, 11rem)' }}
         >
-          FORMA ATELIER
-        </h2>
+          {WORDMARK.map((character, index) => (
+            <span key={`${character}-${index}`} className="inline-block overflow-hidden">
+              <motion.span variants={letterVariants} className="inline-block">
+                {character === ' ' ? '\u00a0' : character}
+              </motion.span>
+            </span>
+          ))}
+        </motion.h2>
       </div>
 
       {/* Bottom legal bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 border-t border-ash/10">
         <p className="font-body text-[11px] text-ash/40">
-          © 2026 Forma Atelier. All rights reserved.
+          © 2026 Form &amp; Force. All rights reserved.
         </p>
         <div className="flex gap-6">
-          <a href="#" className="font-body text-[11px] text-ash/40 hover:text-ash/70 transition-colors">
+          <Link to="/coming-soon" className="font-body text-[11px] text-ash/40 hover:text-ash/70 transition-colors">
             Privacy Policy
-          </a>
-          <a href="#" className="font-body text-[11px] text-ash/40 hover:text-ash/70 transition-colors">
+          </Link>
+          <Link to="/coming-soon" className="font-body text-[11px] text-ash/40 hover:text-ash/70 transition-colors">
             Terms of Service
-          </a>
+          </Link>
         </div>
       </div>
     </footer>

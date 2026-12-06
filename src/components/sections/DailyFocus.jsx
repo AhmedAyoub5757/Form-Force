@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { gsap, ScrollTrigger } from '../../lib/gsap'
+import { gsap } from '../../lib/gsap'
 import { ChevronDown } from '../ui/Icons'
 
 const EASE = [0.16, 1, 0.3, 1]
@@ -9,7 +9,7 @@ const ACTIVE_DAY = 3
 
 const CHIPS = [
   { label: 'Mobility', offset: 0 },
-  { label: 'Strength', offset: 28 },
+  { label: 'Power', offset: 28 },
   { label: 'Recovery', offset: 8 },
   { label: 'Balance', offset: 36 },
   { label: 'Endurance', offset: 14 },
@@ -23,7 +23,7 @@ export default function DailyFocus() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Kinetic background marquee — continuous drift
+      // Kinetic background marquee, continuously drifting
       gsap.to(marqueeRef.current, {
         xPercent: -50,
         duration: 22,
@@ -68,7 +68,7 @@ export default function DailyFocus() {
       className="relative w-full min-h-screen bg-ink overflow-hidden flex flex-col"
       style={{ perspective: '900px' }}
     >
-      {/* LAYER 1 — perspective grid */}
+      {/* Perspective grid */}
       <div
         className="absolute inset-0 z-0"
         style={{
@@ -83,7 +83,7 @@ export default function DailyFocus() {
       />
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-ink via-transparent to-ink" />
 
-      {/* LAYER 2 — kinetic marquee keywords */}
+      {/* Kinetic marquee keywords */}
       <div className="absolute top-[14%] left-0 z-10 w-full overflow-hidden pointer-events-none">
         <div ref={marqueeRef} className="flex whitespace-nowrap w-[200%]">
           {[0, 1].map((rep) => (
@@ -97,7 +97,7 @@ export default function DailyFocus() {
         </div>
       </div>
 
-      {/* LAYER 3 — centered dashboard card */}
+      {/* Centered dashboard */}
       <div className="relative z-20 flex justify-center pt-20 md:pt-24 px-6">
         <motion.div
           initial={{ opacity: 0, y: 40, scale: 0.96 }}
@@ -185,13 +185,13 @@ export default function DailyFocus() {
           {/* Date range switcher */}
           <div className="flex items-center justify-center gap-4 border border-ash/15 rounded-full py-2.5 px-5 mx-auto w-fit">
             <ChevronDown className="w-3.5 h-3.5 rotate-90 text-ash/50" />
-            <span className="font-body text-[12px] tracking-wide text-ash/70">15 Nov — 21 Nov</span>
+            <span className="font-body text-[12px] tracking-wide text-ash/70">15 Nov to 21 Nov</span>
             <ChevronDown className="w-3.5 h-3.5 -rotate-90 text-ash/50" />
           </div>
         </motion.div>
       </div>
 
-      {/* LAYER 4 — left copy + CTA / right chip cluster */}
+      {/* Supporting copy and focus labels */}
       <div className="relative z-20 flex-1 w-full grid md:grid-cols-2 gap-10 px-8 md:px-16 pb-16 pt-12 items-end">
         {/* Left: copy + CTA */}
         <motion.div

@@ -1,8 +1,12 @@
 import { motion } from 'framer-motion'
-import { ChevronDown, TrophyIcon } from '../ui/Icons'
+import { Link } from 'react-router-dom'
+import WipeImage from '../ui/WipeImage'
 import avatar1 from '../../assets/images/member-headshot-1.png'
 import avatar2 from '../../assets/images/member-headshot-2.png'
 import avatar3 from '../../assets/images/member-headshot-3.png'
+import awardImage1 from '../../assets/images/sport-feature-warm.jpg'
+import awardImage2 from '../../assets/images/full-strength.jpg'
+import awardImage3 from '../../assets/images/active-recovery.jpg'
 
 const EASE = [0.16, 1, 0.3, 1]
 
@@ -18,33 +22,29 @@ const AWARDS = [
     summary: 'Recognized for redefining what a members-only training floor can feel like.',
     year: '2026',
     category: 'Fitness Innovation Awards',
+    image: awardImage1,
   },
   {
     title: 'Outstanding Member Experience',
     summary: 'Awarded for consistency, coaching quality, and measurable member outcomes.',
     year: '2025',
     category: 'Wellbeing Excellence Awards',
+    image: awardImage2,
   },
   {
     title: 'Studio Design of the Year',
     summary: 'Honored for an atmosphere built around focus, not spectacle.',
     year: '2025',
     category: 'Interior & Experience Design',
+    image: awardImage3,
   },
 ]
 
 export default function Awards() {
   return (
-    <section className="relative w-full bg-ink pt-0 pb-40 md:pb-48 overflow-hidden">
-      {/* Top boundary — overlapping up-chevron */}
-      <div className="relative flex justify-center -mt-7 mb-16 md:mb-20 z-30">
-        <div className="w-14 h-14 rounded-full bg-ink border border-ash/20 flex items-center justify-center text-ash/70 hover:border-signal hover:text-signal transition-colors duration-300 cursor-pointer shadow-xl shadow-black/40">
-          <ChevronDown className="w-5 h-5 rotate-180" />
-        </div>
-      </div>
-
-      <div className="absolute top-20 left-8 md:left-14 font-body text-[11px] tracking-[0.3em] text-ash/40 uppercase z-10">
-        07 — Recognition
+    <section id="recognition" className="section-rhythm relative w-full bg-ink overflow-hidden" data-aos="fade-up">
+      <div className="mb-12 px-6 font-body text-[11px] tracking-[0.3em] text-ash/40 uppercase md:px-14">
+        Recognition
       </div>
 
       {/* Centered dual-tone headline */}
@@ -91,15 +91,17 @@ export default function Awards() {
             ))}
           </div>
 
-          <motion.button
+          <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 0.7, ease: EASE, delay: 0.3 }}
-            className="mt-10 self-start font-body text-[12px] tracking-[0.15em] uppercase text-ash border border-ash/25 rounded-full px-7 py-3 hover:border-signal hover:text-signal transition-colors duration-500"
+            className="mt-10 self-start"
           >
-            Explore Our Approach
-          </motion.button>
+            <a href="#philosophy" className="border-b border-ash/30 pb-2 font-body text-[12px] uppercase tracking-[0.15em] text-ash transition-colors hover:border-signal hover:text-signal">
+              Explore Our Approach
+            </a>
+          </motion.div>
         </div>
 
         {/* Right: three-row recognition list */}
@@ -125,7 +127,12 @@ export default function Awards() {
               </div>
 
               <div className="flex items-center gap-4 shrink-0">
-                <TrophyIcon className="w-9 h-9 md:w-11 md:h-11 text-ash/70" />
+                <WipeImage
+                  src={award.image}
+                  alt=""
+                  loading="lazy"
+                  className="radius-editorial-tight h-20 w-28 object-cover md:h-24 md:w-36"
+                />
                 <div className="text-right">
                   <p className="font-display text-ash text-sm md:text-base leading-none">{award.year}</p>
                   <p className="font-body text-[10px] text-ash/40 uppercase tracking-[0.1em] mt-1 max-w-[90px]">
@@ -138,15 +145,15 @@ export default function Awards() {
         </div>
       </div>
 
-      {/* Bottom strip — partial peek */}
-      <div className="absolute -bottom-20 md:-bottom-24 left-0 w-full px-6 md:px-14 flex gap-5 z-20">
+      {/* Member detail strip */}
+      <div className="relative z-20 mt-16 flex w-full gap-5 px-6 md:px-14">
         {/* Left container: avatars + CTA */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8, ease: EASE }}
-          className="flex-1 bg-ash/[0.04] border border-ash/15 rounded-t-3xl px-6 pt-6 pb-16 flex items-center justify-between"
+          className="flex-1 border-y border-ash/15 px-6 py-6 flex items-center justify-between"
         >
           <div>
             <div className="flex -space-x-3 mb-3">
@@ -163,9 +170,9 @@ export default function Awards() {
               2,400+ Members Strong
             </p>
           </div>
-          <button className="font-body text-[12px] tracking-[0.15em] uppercase text-ink bg-ash rounded-full px-6 py-3 hover:bg-signal hover:text-ash transition-colors duration-500 shrink-0">
+          <Link to="/coming-soon" className="shrink-0 border-b border-ash/40 pb-2 font-body text-[12px] uppercase tracking-[0.15em] text-ash transition-colors hover:border-signal hover:text-signal">
             Join Us
-          </button>
+          </Link>
         </motion.div>
 
         {/* Right container: rating over dot-matrix */}
@@ -174,7 +181,7 @@ export default function Awards() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
-          className="relative w-[36%] md:w-[28%] bg-ash/[0.04] border border-ash/15 rounded-t-3xl px-6 pt-6 pb-16 overflow-hidden flex items-center justify-center"
+          className="relative w-[36%] md:w-[28%] border-y border-ash/15 px-6 py-6 overflow-hidden flex items-center justify-center"
         >
           <div
             className="absolute inset-0 opacity-30"
@@ -184,7 +191,7 @@ export default function Awards() {
             }}
           />
           <p className="relative font-display text-ash text-4xl md:text-5xl leading-none">
-            4,7<span className="text-ash/40 text-xl md:text-2xl"> /5</span>
+            4.7<span className="text-ash/40 text-xl md:text-2xl"> /5</span>
           </p>
         </motion.div>
       </div>

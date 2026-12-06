@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { gsap } from '../../lib/gsap'
 
 const EASE = [0.16, 1, 0.3, 1]
@@ -80,11 +81,13 @@ export default function Membership() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full min-h-screen bg-ink px-6 md:px-14 py-28 md:py-36 flex flex-col justify-between overflow-x-clip"
+      id="membership"
+      data-aos="fade-up"
+      className="section-rhythm relative w-full min-h-screen bg-ink px-6 md:px-14 flex flex-col justify-between overflow-x-clip"
     >
       {/* Index Marker */}
       <div className="font-body text-[11px] tracking-[0.3em] text-ash/40 uppercase mb-14">
-        08 — Membership
+        Membership
       </div>
 
       {/* Top Editorial Header */}
@@ -111,7 +114,7 @@ export default function Membership() {
           transition={{ duration: 0.85, ease: EASE, delay: 0.12 }}
           className="font-body text-sm text-ash/55 leading-relaxed max-w-sm lg:text-right"
         >
-          We keep cohorts small on purpose. Choose how deep you want to go — every tier shares the same floor, the same coaches, and no crowds.
+          We keep cohorts small on purpose. Choose how deeply you want to train. Every tier shares the same floor, the same coaches, and no crowds.
         </motion.p>
       </div>
 
@@ -198,20 +201,20 @@ export default function Membership() {
                     transition={{ duration: 0.35, delay: idx * 0.05, ease: EASE }}
                     className="flex items-start gap-3 font-body text-sm text-ash/70 leading-snug"
                   >
-                    <span className="text-signal select-none">—</span>
+                    <span aria-hidden="true" className="mt-[0.55em] h-px w-2 shrink-0 bg-signal" />
                     <span>{feature}</span>
                   </motion.li>
                 ))}
               </ul>
 
               <div className="pt-4">
-                <button
-                  type="button"
+                <Link
+                  to="/coming-soon"
                   className="group/cta inline-flex items-center gap-4 font-body text-xs tracking-[0.25em] uppercase text-ash hover:text-signal transition-colors duration-300 cursor-pointer"
                 >
                   <span>{activeTier.cta}</span>
                   <span className="inline-block w-10 h-[1px] bg-ash/40 group-hover/cta:w-16 group-hover/cta:bg-signal transition-all duration-400" />
-                </button>
+                </Link>
               </div>
             </motion.div>
           </AnimatePresence>

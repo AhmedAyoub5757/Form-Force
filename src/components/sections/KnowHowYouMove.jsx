@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { gsap } from '../../lib/gsap'
 import { PulseIcon, BoltIcon } from '../ui/Icons'
 import session1 from '../../assets/images/session-1.jpg'
@@ -14,7 +15,7 @@ const SESSIONS = [
   {
     image: session1,
     title: 'Hip Mobility Flow',
-    copy: "Twelve minutes, no equipment — built to unlock what yesterday's session left tight.",
+    copy: "Twelve minutes, no equipment, built to unlock what yesterday's session left tight.",
   },
   {
     image: session2,
@@ -24,7 +25,7 @@ const SESSIONS = [
   {
     image: session3,
     title: 'Core Control Circuit',
-    copy: 'Slow, controlled bracing work — strength that shows up everywhere else.',
+    copy: 'Slow, controlled bracing work. Capacity that shows up everywhere else.',
   },
   {
     image: session4,
@@ -81,20 +82,25 @@ export default function KnowHowYouMove() {
   const session = SESSIONS[activeSession]
 
   return (
-    <section ref={sectionRef} className="relative w-full min-h-screen bg-ink px-6 md:px-14 py-24 md:py-28">
+    <section
+      ref={sectionRef}
+      id="movement"
+      className="section-rhythm relative w-full min-h-screen bg-ink px-6 md:px-14"
+      data-aos="fade-up"
+    >
       <div className="absolute top-10 left-8 md:left-14 font-body text-[11px] tracking-[0.3em] text-ash/40 uppercase">
-        05 — Know How You Move
+        Know How You Move
       </div>
 
       <div className="grid md:grid-cols-2 gap-14 md:gap-16 mt-16 md:mt-20">
-        {/* LEFT COLUMN — Assessment & Metrics (unchanged) */}
+        {/* Left column, assessment and metrics */}
         <div className="flex flex-col sm:flex-row gap-6">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.8, ease: EASE }}
-            className="flex-1 bg-ash/[0.03] border border-ash/15 rounded-3xl p-6 flex flex-col justify-between min-w-0 sm:max-w-[280px]"
+            className="flex-1 border-y border-ash/15 py-6 flex flex-col justify-between min-w-0 sm:max-w-[280px]"
           >
             <div className="flex items-start justify-between mb-8">
               <div>
@@ -126,13 +132,13 @@ export default function KnowHowYouMove() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="border border-ash/15 rounded-xl px-3 py-3">
+            <div className="grid grid-cols-2 gap-5">
+              <div className="border-t border-ash/15 pt-3">
                 <BoltIcon className="w-4 h-4 text-signal mb-2" />
                 <p className="font-display text-ash text-xl leading-none">72%</p>
                 <p className="font-body text-[9px] tracking-[0.1em] text-ash/40 uppercase mt-1">Flexibility</p>
               </div>
-              <div className="border border-ash/15 rounded-xl px-3 py-3">
+              <div className="border-t border-ash/15 pt-3">
                 <PulseIcon className="w-4 h-4 text-signal mb-2" />
                 <p className="font-display text-ash text-xl leading-none">65%</p>
                 <p className="font-body text-[9px] tracking-[0.1em] text-ash/40 uppercase mt-1">Balance</p>
@@ -153,13 +159,13 @@ export default function KnowHowYouMove() {
             <p className="font-body text-[13px] text-ash/60 leading-relaxed mb-6 max-w-xs">
               No guesswork. Every assessment maps where you're strong, where you're guarded, and exactly what to train next.
             </p>
-            <button className="self-start font-body text-[12px] tracking-[0.15em] uppercase text-ash border border-ash/30 bg-ink/40 rounded-full px-7 py-3 hover:border-signal hover:text-signal transition-colors duration-500 w-fit">
+            <Link to="/coming-soon" className="self-start font-body text-[12px] tracking-[0.15em] uppercase text-ash border-b border-ash/30 pb-2 hover:border-signal hover:text-signal transition-colors duration-500 w-fit">
               Get Assessed
-            </button>
+            </Link>
           </motion.div>
         </div>
 
-        {/* RIGHT COLUMN — Session Preview Module (auto-cycling) */}
+        {/* Right column, rotating session preview */}
         <div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -185,19 +191,19 @@ export default function KnowHowYouMove() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
-            className="relative bg-ash/[0.03] border border-ash/15 rounded-3xl p-4 md:p-5 flex gap-5 items-stretch overflow-hidden"
+            className="relative flex items-stretch gap-5 overflow-hidden border-y border-ash/15 py-5"
           >
-            <div className="w-28 md:w-36 shrink-0 rounded-2xl overflow-hidden relative">
+            <div className="radius-editorial-tight relative aspect-[3/4] w-32 shrink-0 self-center overflow-hidden bg-[#101010] md:w-40">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={session.image}
                   src={session.image}
                   alt={session.title}
-                  initial={{ opacity: 0, scale: 1.05 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
+                  initial={{ opacity: 0, scale: 1.04, clipPath: 'inset(0 100% 0 0)' }}
+                  animate={{ opacity: 1, scale: 1, clipPath: 'inset(0 0% 0 0)' }}
+                  exit={{ opacity: 0, scale: 0.98, clipPath: 'inset(0 0 0 100%)' }}
                   transition={{ duration: 0.6, ease: EASE }}
-                  className="w-full h-full object-cover absolute inset-0"
+                  className="absolute inset-0 z-10 h-full w-full object-cover object-center"
                 />
               </AnimatePresence>
             </div>
@@ -224,7 +230,7 @@ export default function KnowHowYouMove() {
               </AnimatePresence>
             </div>
 
-            <div className="absolute bottom-4 right-4 md:bottom-5 md:right-5 bg-ink/90 border border-ash/15 rounded-full px-3 py-1.5">
+            <div className="absolute bottom-5 right-0 border-b border-ash/30 pb-1">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={activeSession}

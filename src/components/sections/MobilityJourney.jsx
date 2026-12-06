@@ -1,122 +1,120 @@
-import { useEffect, useRef } from 'react'
-import { gsap, ScrollTrigger } from '../../lib/gsap'
+import { motion } from 'framer-motion'
+import mobilityImage from '../../assets/images/deep-mobility1.jpg'
 
-const STATEMENT =
-  "Every joint has a story. We train the full arc of it — not just the muscle, but the range behind it."
+const EASE = [0.16, 1, 0.3, 1]
+
+const revealWords = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.12, delayChildren: 0.12 },
+  },
+}
+
+const revealWord = {
+  hidden: { opacity: 0, y: '0.65em', rotateX: -45 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    rotateX: 0,
+    transition: { duration: 0.7, ease: EASE },
+  },
+}
 
 export default function MobilityJourney() {
-  const sectionRef = useRef(null)
-  const wordsRef = useRef([])
-  const arcRef = useRef(null)
-  const counterRef = useRef(null)
-
-  useEffect(() => {
-    const circumference = 2 * Math.PI * 85
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: '+=150%',
-          scrub: 1,
-          pin: true,
-        },
-      })
-
-      tl.to(
-        wordsRef.current,
-        {
-          opacity: 1,
-          color: '#b3b3b3',
-          stagger: 0.08,
-          ease: 'none',
-        },
-        0
-      )
-
-      tl.to(
-        arcRef.current,
-        {
-          strokeDashoffset: 0,
-          ease: 'none',
-        },
-        0
-      )
-
-      tl.to(
-        counterRef.current,
-        {
-          textContent: 162,
-          duration: 1,
-          snap: { textContent: 1 },
-          ease: 'none',
-        },
-        0
-      )
-    }, sectionRef)
-
-    return () => ctx.revert()
-  }, [])
-
-  const words = STATEMENT.split(' ')
-
   return (
     <section
-      ref={sectionRef}
-      className="relative w-full min-h-screen bg-ink flex items-center overflow-hidden"
+      id="range-of-motion"
+      className="section-rhythm relative isolate overflow-hidden bg-[#191919] px-6 text-ash md:px-14"
+      data-aos="fade-up"
     >
-      <div className="absolute top-10 left-8 md:left-14 font-body text-[11px] tracking-[0.3em] text-ash/40 uppercase">
-        02 — Range of Motion
-      </div>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-8 top-[13%] -z-10 select-none font-display text-[27vw] leading-none text-ash/[0.025]"
+      >
+        RANGE
+      </span>
 
-      <div className="relative z-10 w-full px-8 md:px-14 grid md:grid-cols-[1.3fr_0.9fr] gap-16 items-center">
-        {/* Left: scrubbed manifesto statement */}
-        <h2 className="font-display uppercase leading-[0.98] text-4xl md:text-6xl lg:text-7xl">
-          {words.map((word, i) => (
-            <span
-              key={i}
-              ref={(el) => (wordsRef.current[i] = el)}
-              className="inline-block mr-4 opacity-15 text-ash/20 transition-colors"
-            >
-              {word}
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
+        <div className="relative z-10">
+          <motion.p
+            initial={{ opacity: 0, x: -18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="mb-8 flex items-center gap-3 font-body text-[10px] uppercase tracking-[0.28em] text-ash/50"
+          >
+            <span className="h-px w-9 bg-signal" />
+            Range of Motion
+          </motion.p>
+
+          <motion.h2
+            variants={revealWords}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.35 }}
+            aria-label="Own your full range"
+            className="font-display uppercase leading-[0.84] tracking-tight text-5xl sm:text-7xl xl:text-[6.5rem]"
+          >
+            <span className="block overflow-hidden">
+              <motion.span variants={revealWord} className="block origin-bottom">
+                Own your
+              </motion.span>
             </span>
-          ))}
-        </h2>
+            <span className="block overflow-hidden text-signal">
+              <motion.span variants={revealWord} className="block origin-bottom">
+                full range.
+              </motion.span>
+            </span>
+          </motion.h2>
 
-        {/* Right: animated ROM arc + counter */}
-        <div className="flex flex-col items-center md:items-end gap-4">
-          <svg viewBox="0 0 200 200" className="w-48 h-48 md:w-64 md:h-64 -rotate-90">
-            <circle
-              cx="100"
-              cy="100"
-              r="85"
-              fill="none"
-              stroke="#b3b3b3"
-              strokeOpacity="0.1"
-              strokeWidth="2"
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.65, delay: 0.42, ease: EASE }}
+            className="mt-8 max-w-md font-body text-sm leading-relaxed text-ash/60"
+          >
+            Power is only useful where you can reach. We build control at the
+            edges of your movement, then make that range yours.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.65, delay: 0.56, ease: EASE }}
+            className="mt-10 flex items-center gap-4 border-t border-ash/15 pt-5"
+          >
+            <span aria-hidden="true" className="h-10 w-px bg-signal" />
+            <span className="max-w-[13rem] font-body text-[10px] uppercase leading-relaxed tracking-[0.16em] text-ash/45">
+              Start with control. Expand with intention.
+            </span>
+          </motion.div>
+        </div>
+
+        <div className="relative">
+          <div className="radius-editorial relative aspect-[5/4] max-h-[500px] overflow-hidden border border-ash/15 bg-[#111]">
+            <img
+              src={mobilityImage}
+              alt="Athlete moving through a controlled mobility stretch"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="h-full w-full object-cover"
             />
-            <circle
-              ref={arcRef}
-              cx="100"
-              cy="100"
-              r="85"
-              fill="none"
-              stroke="#aa061b"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeDasharray={2 * Math.PI * 85}
-              strokeDashoffset={2 * Math.PI * 85}
-            />
-          </svg>
-          <div className="text-right">
-            <p className="font-display text-ash text-6xl md:text-7xl leading-none">
-              <span ref={counterRef}>0</span>°
-            </p>
-            <p className="font-body text-[11px] tracking-[0.2em] text-ash/50 uppercase mt-2">
-              Average Shoulder ROM Gain
-            </p>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/5 to-ink/20" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/20 to-transparent" />
+
+            <div className="absolute bottom-6 left-5 right-5 sm:bottom-8 sm:left-8 sm:right-8">
+              <p className="mb-2 font-body text-[9px] uppercase tracking-[0.22em] text-ash/50">
+                Mobility / Field note
+              </p>
+              <p className="max-w-md font-display text-2xl uppercase leading-[0.95] text-ash sm:text-4xl">
+                Freedom, under control.
+              </p>
+            </div>
           </div>
+
         </div>
       </div>
     </section>

@@ -16,4 +16,322 @@
 html {
   background-color: var(--color-ink);
   color: var(--color-ash);
+  scrollbar-color: #aa061b #1c1c1c;
+  scrollbar-width: thin;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--color-ink);
+}
+
+* {
+  scrollbar-color: #aa061b #1c1c1c;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #1c1c1c;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d12035 0%, #aa061b 100%);
+  border-radius: 1rem 0.2rem 1rem 0.2rem;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #d12035;
+}
+
+.section-rhythm {
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+
+.radius-editorial {
+  border-radius: 2.4rem 0.45rem 2.4rem 0.45rem;
+}
+
+.radius-editorial-soft {
+  border-radius: 1.4rem 0.35rem 1.4rem 0.35rem;
+}
+
+.radius-editorial-tight {
+  border-radius: 0.85rem 0.2rem 0.85rem 0.2rem;
+}
+
+.hero-dock {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+.hero-dock::before,
+.hero-dock::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.hero-dock::before {
+  right: 6%;
+  bottom: 0;
+  left: 6%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(179 179 179 / 32%) 20%, rgb(179 179 179 / 32%) 80%, transparent);
+}
+
+.hero-dock::after {
+  bottom: 0;
+  left: 50%;
+  width: 22%;
+  height: 2px;
+  background: var(--color-signal);
+  box-shadow: 0 0 16px rgb(170 6 27 / 55%);
+  transform: translateX(-50%) scaleX(0.65);
+  transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1), width 450ms ease;
+}
+
+.hero-dock:hover::after,
+.hero-dock:focus-within::after {
+  width: 38%;
+  transform: translateX(-50%) scaleX(1);
+}
+
+.hero-dock > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-dock-link {
+  position: relative;
+  display: block;
+  background: linear-gradient(0deg, rgb(170 6 27 / 13%), transparent 85%) bottom / 100% 0 no-repeat;
+  transition: color 220ms ease, transform 220ms ease, background-size 300ms ease;
+}
+
+.hero-dock-link::before,
+.hero-dock-link::after {
+  position: absolute;
+  background: var(--color-signal);
+  content: "";
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-dock-link::before {
+  top: 50%;
+  left: 0;
+  width: 1px;
+  height: 55%;
+  transform: translateY(-50%) scaleY(0);
+  transform-origin: center;
+}
+
+.hero-dock-link::after {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.hero-dock-link:hover,
+.hero-dock-link:focus-visible {
+  background-size: 100% 100%;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.hero-dock-link:hover::before,
+.hero-dock-link:focus-visible::before {
+  transform: translateY(-50%) scaleY(1);
+}
+
+.hero-dock-link:hover::after,
+.hero-dock-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.hero-dock-link:focus-visible {
+  outline: 1px solid var(--color-signal);
+  outline-offset: 5px;
+}
+
+.custom-cursor {
+  position: fixed;
+  z-index: 1200;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.custom-cursor.is-visible {
+  opacity: 1;
+}
+
+.custom-cursor__ring,
+.custom-cursor__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border-radius: 50% 0.2rem 50% 0.2rem;
+  transform: translate(-50%, -50%);
+}
+
+.custom-cursor__ring {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgb(170 6 27 / 85%);
+  background: rgb(170 6 27 / 5%);
+  box-shadow: 0 0 18px rgb(170 6 27 / 20%);
+  transition:
+    width 220ms ease,
+    height 220ms ease,
+    background 220ms ease,
+    border-color 220ms ease,
+    border-radius 220ms ease;
+}
+
+.custom-cursor__dot {
+  width: 4px;
+  height: 4px;
+  background: #d12035;
+  transition: transform 160ms ease;
+}
+
+.custom-cursor.is-interactive .custom-cursor__ring {
+  width: 54px;
+  height: 54px;
+  border-color: #d12035;
+  border-radius: 50%;
+  background: rgb(170 6 27 / 12%);
+}
+
+.custom-cursor.is-pressed .custom-cursor__ring {
+  width: 26px;
+  height: 26px;
+  background: rgb(170 6 27 / 28%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body,
+  body * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-dock,
+  .hero-dock::before,
+  .hero-dock::after,
+  .hero-dock-link,
+  .hero-dock-link::after,
+  .custom-cursor,
+  .custom-cursor__ring,
+  .custom-cursor__dot {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.page-loader__mark {
+  display: grid;
+  width: 7rem;
+  height: 7rem;
+  place-items: center;
+  border: 1px solid rgb(179 179 179 / 20%);
+  border-radius: 50% 0.4rem 50% 0.4rem;
+  background: radial-gradient(circle at 50% 40%, rgb(170 6 27 / 22%), transparent 72%);
+  box-shadow: 0 0 5rem rgb(170 6 27 / 12%);
+}
+
+.page-loader__track {
+  position: relative;
+}
+
+.page-loader__progress {
+  box-shadow: 0 0 1.25rem rgb(170 6 27 / 85%);
+}
+
+.page-loader__curtain-line {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--color-signal);
+  box-shadow: 0 0 1.5rem rgb(170 6 27 / 80%);
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: var(--color-ink);
+}
+
+.page-loader__content {
+  width: min(20rem, calc(100vw - 3rem));
+}
+
+.page-loader__track {
+  height: 1px;
+  margin-top: 1.5rem;
+  overflow: hidden;
+  background: rgb(179 179 179 / 20%);
+}
+
+.page-loader__progress {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-signal);
+  transform-origin: left;
+}
+
+.status-page {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: clamp(2rem, 8vw, 7rem);
+  background: var(--color-ink);
+  color: var(--color-ash);
+}
+
+.status-page__index {
+  color: rgb(179 179 179 / 55%);
+  font: 11px Inter, sans-serif;
+  letter-spacing: 0.22em;
+}
+
+.status-page__link {
+  margin-top: 1rem;
+  border-bottom: 1px solid rgb(179 179 179 / 50%);
+  padding-bottom: 0.5rem;
+  color: var(--color-ash);
+  font: 12px Inter, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }

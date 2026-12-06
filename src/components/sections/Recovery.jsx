@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import athleteLeft from '../../assets/images/athlete-left.png'
 import athleteRight from '../../assets/images/athlete-right.png'
 
@@ -6,9 +7,13 @@ const EASE = [0.16, 1, 0.3, 1]
 
 export default function Recovery() {
   return (
-    <section className="relative w-full min-h-screen bg-ink overflow-hidden flex items-center justify-center">
+    <section
+      id="recovery"
+      className="section-rhythm relative w-full min-h-screen bg-ink overflow-hidden flex items-center justify-center"
+      data-aos="fade-up"
+    >
       <div className="absolute top-10 left-8 md:left-14 font-body text-[11px] tracking-[0.3em] text-ash/40 uppercase z-30">
-        06 — Recovery
+        Recovery
       </div>
 
       {/* Central atmospheric glow */}
@@ -18,52 +23,38 @@ export default function Recovery() {
       />
 
       {/* Left flanking subject */}
-      <motion.div
-        initial={{ opacity: 0, x: -60 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 1, ease: EASE }}
-        className="pointer-events-none absolute left-0 bottom-0 z-10 h-[90%] w-[44%] md:w-[54%]"
+      <div
+        className="pointer-events-none absolute left-0 bottom-0 z-10 h-[78svh] max-h-[800px] w-[78vw] max-w-[880px] md:h-[86svh] md:w-[64vw]"
       >
         <img
           src={athleteLeft}
           alt="Athlete training with battle ropes"
-          className="w-full h-full object-contain object-left-bottom select-none"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full select-none object-contain object-left-bottom"
           style={{
-            transform: 'rotate(-3deg)',
-            maskImage:
-              'linear-gradient(to top, transparent 0%, black 25%, black 100%), linear-gradient(to right, black 70%, transparent 100%)',
-            WebkitMaskImage:
-              'linear-gradient(to top, transparent 0%, black 25%, black 100%), linear-gradient(to right, black 70%, transparent 100%)',
-            maskComposite: 'intersect',
-            WebkitMaskComposite: 'source-in',
+            maskImage: 'linear-gradient(to right, black 0%, black 70%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to right, black 0%, black 70%, transparent 100%)',
           }}
         />
-      </motion.div>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
+      </div>
 
       {/* Right flanking subject */}
-      <motion.div
-        initial={{ opacity: 0, x: 60 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 1, ease: EASE }}
-        className="pointer-events-none absolute right-0 bottom-0 z-10 h-[90%] w-[44%] md:w-[78%]"
+      <div
+        className="pointer-events-none absolute right-0 bottom-0 z-10 h-[78svh] max-h-[800px] w-[82vw] max-w-[1100px] md:h-[86svh]"
       >
         <img
           src={athleteRight}
           alt="Athlete training with a kettlebell"
-          className="w-full h-full object-contain object-right-bottom select-none"
-          style={{
-            transform: 'rotate(3deg)',
-            maskImage:
-              'linear-gradient(to top, transparent 0%, black 25%, black 100%), linear-gradient(to left, black 70%, transparent 100%)',
-            WebkitMaskImage:
-              'linear-gradient(to top, transparent 0%, black 25%, black 100%), linear-gradient(to left, black 70%, transparent 100%)',
-            maskComposite: 'intersect',
-            WebkitMaskComposite: 'source-in',
-          }}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full select-none object-contain object-right-bottom"
         />
-      </motion.div>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
+      </div>
 
       {/* Center overlay stack */}
       <div className="relative z-20 flex flex-col items-center text-center px-6">
@@ -95,15 +86,20 @@ export default function Recovery() {
           Recovery
         </motion.h2>
 
-        <motion.button
+        <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 0.8, ease: EASE, delay: 0.35 }}
-          className="mt-8 font-body text-[12px] tracking-[0.15em] uppercase text-ink bg-ash rounded-full px-8 py-3.5 hover:bg-signal hover:text-ash transition-colors duration-500 cursor-pointer"
+          className="mt-8"
         >
-          Meet Your Coaches
-        </motion.button>
+          <Link
+            to="/coming-soon"
+            className="border-b border-ash/40 pb-2 font-body text-[12px] uppercase tracking-[0.15em] text-ash transition-colors duration-500 hover:border-signal hover:text-signal"
+          >
+            Meet Your Coaches
+          </Link>
+        </motion.div>
       </div>
     </section>
   )
