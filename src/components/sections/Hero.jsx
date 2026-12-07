@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useAnimationControls, useInView } from 'framer-motion'
+import { AnimatePresence, motion, useAnimationControls, useInView } from 'framer-motion'
 import { gsap } from '../../lib/gsap'
 import { DoubleArrowUp, ArrowRightCircle } from '../ui/Icons'
 import bgBokeh from '../../assets/images/hero-bg-bokeh.jpg'
@@ -145,11 +145,29 @@ export default function Hero({ introReady }) {
   const sectionRef = useRef(null)
   const blobRef = useRef(null)
   const controls = useAnimationControls()
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
   const isHeroInView = useInView(sectionRef, { once: true, amount: 0.15 })
 
   useEffect(() => {
     if (introReady && isHeroInView) controls.start('visible')
   }, [controls, introReady, isHeroInView])
+
+  useEffect(() => {
+    if (!isMenuOpen) return undefined
+
+    const previousOverflow = document.body.style.overflow
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setIsMenuOpen(false)
+    }
+
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', closeOnEscape)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [isMenuOpen])
 
   useEffect(() => {
     if (!introReady || !isHeroInView || !blobRef.current) return undefined
@@ -170,7 +188,7 @@ export default function Hero({ introReady }) {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative min-h-[100svh] w-full overflow-hidden bg-ink"
+      className="hero-section relative min-h-[72svh] w-full overflow-hidden bg-ink md:min-h-[100svh]"
     >
       <motion.div
         initial="hidden"
@@ -256,7 +274,7 @@ export default function Hero({ introReady }) {
         initial="hidden"
         animate={controls}
         variants={statsVariants}
-        className="radius-editorial-tight absolute left-[5%] top-[25%] z-30 flex items-center gap-4 border border-ash/15 bg-ink/45 px-4 py-3 backdrop-blur-xl md:left-[9%] md:px-5"
+        className="radius-editorial-tight absolute left-[5%] top-[25%] z-30 hidden items-center gap-4 border border-ash/15 bg-ink/45 px-4 py-3 backdrop-blur-xl md:left-[9%] md:flex md:px-5"
       >
         <div className="font-body leading-tight">
           <p className="text-[9px] uppercase tracking-[0.2em] text-ash/60">
@@ -276,7 +294,7 @@ export default function Hero({ introReady }) {
         initial="hidden"
         animate={controls}
         variants={sideTitleVariants}
-        className="absolute right-[5%] top-[21%] z-30 max-w-[210px] text-right md:right-[10%] md:max-w-[280px]"
+        className="absolute right-[5%] top-[21%] z-30 hidden max-w-[210px] text-right md:right-[10%] md:block md:max-w-[280px]"
       >
         <h2 className="font-display text-3xl uppercase leading-[0.9] text-ash sm:text-4xl md:text-5xl">
           Built for
@@ -303,7 +321,7 @@ export default function Hero({ introReady }) {
         initial="hidden"
         animate={controls}
         variants={accessVariants}
-        className="absolute right-6 top-6 z-40 md:right-10 md:top-8"
+        className="absolute right-6 top-6 z-40 hidden md:right-10 md:top-8 md:block"
       >
         <Link
           to="/coming-soon"
@@ -321,7 +339,7 @@ export default function Hero({ introReady }) {
         initial="hidden"
         animate={controls}
         variants={dockVariants}
-        className="hero-dock absolute bottom-[5.5%] left-1/2 z-40 flex w-[calc(100%-2rem)] max-w-[760px] -translate-x-1/2 items-center justify-center gap-0.5 px-1 sm:gap-2 md:gap-4"
+        className="hero-dock absolute bottom-[5.5%] left-1/2 z-40 hidden w-[calc(100%-2rem)] max-w-[760px] -translate-x-1/2 items-center justify-center gap-0.5 px-1 sm:gap-2 md:flex md:gap-4"
       >
         {NAV_LINKS.map((link, index) => (
           <motion.div
@@ -338,6 +356,85 @@ export default function Hero({ introReady }) {
           </motion.div>
         ))}
       </motion.nav>
+
+      <button
+        type="button"
+        aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-expanded={isMenuOpen}
+        aria-controls="mobile-navigation"
+        onClick={() => setIsMenuOpen((open) => !open)}
+        className="absolute right-6 top-6 z-[70] flex h-11 w-11 flex-col items-center justify-center gap-1.5 bg-transparent focus-visible:outline focus-visible:outline-1 focus-visible:outline-signal md:hidden"
+      >
+        <span className={`h-px w-6 bg-ash transition-transform duration-300 ${isMenuOpen ? 'translate-y-[4px] rotate-45' : ''}`} />
+        <span className={`h-px w-4 self-end bg-ash transition-all duration-300 ${isMenuOpen ? 'w-6 opacity-0' : ''}`} />
+        <span className={`h-px w-6 bg-ash transition-transform duration-300 ${isMenuOpen ? '-translate-y-[4px] -rotate-45' : ''}`} />
+      </button>
+
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Main navigation"
+            initial={{ clipPath: 'circle(0% at calc(100% - 46px) 46px)' }}
+            animate={{ clipPath: 'circle(150% at calc(100% - 46px) 46px)' }}
+            exit={{ clipPath: 'circle(0% at calc(100% - 46px) 46px)' }}
+            transition={{ duration: 0.65, ease: EASE }}
+            className="fixed inset-0 z-[60] flex flex-col justify-between overflow-hidden bg-[#171717] px-8 pb-10 pt-28 md:hidden"
+          >
+            <motion.div
+              aria-hidden="true"
+              animate={{ scale: [1, 1.18, 1], opacity: [0.2, 0.35, 0.2] }}
+              transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+              className="pointer-events-none absolute -right-36 top-8 h-96 w-96 rounded-full bg-signal/30 blur-[100px]"
+            />
+            <p className="relative mb-5 font-body text-[10px] uppercase tracking-[0.3em] text-ash/40">
+              Form &amp; Force / Explore
+            </p>
+            <nav className="relative flex flex-col" aria-label="Mobile navigation">
+              {NAV_LINKS.map((link, index) => (
+                <motion.div
+                  key={link.to}
+                  initial={{ opacity: 0, x: -24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -16 }}
+                  transition={{ duration: 0.4, delay: index * 0.08, ease: EASE }}
+                  className="border-b border-ash/15"
+                >
+                  <Link
+                    to={link.to}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="group flex items-center justify-between py-5 font-display text-4xl uppercase text-ash"
+                  >
+                    {link.label}
+                    <span className="font-body text-xs tracking-[0.18em] text-signal transition-transform duration-300 group-hover:translate-x-1">
+                      0{index + 1}
+                    </span>
+                  </Link>
+                </motion.div>
+              ))}
+            </nav>
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.35, ease: EASE }}
+              className="relative flex items-center justify-between"
+            >
+              <span className="font-body text-[10px] uppercase tracking-[0.16em] text-ash/40">
+                Move with intention
+              </span>
+              <Link
+                to="/coming-soon"
+                onClick={() => setIsMenuOpen(false)}
+                className="border-b border-signal pb-2 font-body text-[11px] uppercase tracking-[0.18em] text-ash"
+              >
+                Access
+              </Link>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   )
 }

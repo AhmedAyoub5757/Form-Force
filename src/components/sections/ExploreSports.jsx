@@ -102,7 +102,7 @@ export default function ExploreSports() {
     <section
       ref={sectionRef}
       id="explore"
-      className="section-rhythm relative w-full min-h-screen bg-ink overflow-hidden flex flex-col"
+      className="section-rhythm relative hidden w-full min-h-screen bg-ink overflow-hidden flex-col md:flex"
       data-aos="fade-up"
     >
       <div className="pointer-events-none absolute -right-8 top-[16%] font-display text-[22vw] leading-none text-ash/[0.025]">

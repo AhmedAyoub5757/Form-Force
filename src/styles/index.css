@@ -62,6 +62,18 @@ body {
   padding-block: clamp(5rem, 9vw, 8rem);
 }
 
+@media (max-width: 767px) {
+  .section-rhythm {
+    padding-block: 3.5rem;
+  }
+}
+
+@media (min-width: 1441px) {
+  .hero-section {
+    min-height: 82svh;
+  }
+}
+
 .radius-editorial {
   border-radius: 2.4rem 0.45rem 2.4rem 0.45rem;
 }

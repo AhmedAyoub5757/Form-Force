@@ -272,7 +272,7 @@ export default function FreedomToMove() {
               >
                 {/* Clean editorial photo container (no top overlay or icon) */}
                 <div
-                  className="radius-editorial relative w-full aspect-[4/5] max-h-[460px] bg-[#141414] border border-[#b3b3b3]/15 overflow-hidden"
+                  className="radius-editorial relative w-full aspect-[4/5] max-h-[340px] bg-[#141414] border border-[#b3b3b3]/15 overflow-hidden sm:max-h-[400px] lg:max-h-[460px]"
                   
                 >
                   <motion.img

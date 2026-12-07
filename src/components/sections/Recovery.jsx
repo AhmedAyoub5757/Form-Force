@@ -9,7 +9,7 @@ export default function Recovery() {
   return (
     <section
       id="recovery"
-      className="section-rhythm relative w-full min-h-screen bg-ink overflow-hidden flex items-center justify-center"
+      className="section-rhythm relative w-full min-h-[72svh] bg-ink overflow-hidden flex items-center justify-center md:min-h-screen"
       data-aos="fade-up"
     >
       <div className="absolute top-10 left-8 md:left-14 font-body text-[11px] tracking-[0.3em] text-ash/40 uppercase z-30">
@@ -24,7 +24,7 @@ export default function Recovery() {
 
       {/* Left flanking subject */}
       <div
-        className="pointer-events-none absolute left-0 bottom-0 z-10 h-[78svh] max-h-[800px] w-[78vw] max-w-[880px] md:h-[86svh] md:w-[64vw]"
+        className="pointer-events-none absolute left-0 bottom-0 z-10 hidden h-[78svh] max-h-[800px] w-[78vw] max-w-[880px] md:block md:h-[86svh] md:w-[64vw]"
       >
         <img
           src={athleteLeft}
@@ -43,7 +43,7 @@ export default function Recovery() {
 
       {/* Right flanking subject */}
       <div
-        className="pointer-events-none absolute right-0 bottom-0 z-10 h-[78svh] max-h-[800px] w-[82vw] max-w-[1100px] md:h-[86svh]"
+        className="pointer-events-none absolute right-0 bottom-0 z-10 hidden h-[78svh] max-h-[800px] w-[82vw] max-w-[1100px] md:block md:h-[86svh]"
       >
         <img
           src={athleteRight}
